@@ -39,11 +39,17 @@ pub struct ActionEngine {
 
 impl ActionEngine {
     pub fn new(name: impl Into<String>) -> Self {
-        Self { name: name.into(), actions: BTreeMap::new(), events: BTreeMap::new() }
+        Self {
+            name: name.into(),
+            actions: BTreeMap::new(),
+            events: BTreeMap::new(),
+        }
     }
 
     pub fn add_action(&mut self, a: Action) -> Result<(), ActionError> {
-        if a.name.trim().is_empty() { return Err(ActionError::EmptyName); }
+        if a.name.trim().is_empty() {
+            return Err(ActionError::EmptyName);
+        }
         let id = a.id.clone();
         if self.actions.contains_key(&id) {
             return Err(ActionError::DuplicateAction(id.clone()));
@@ -52,15 +58,21 @@ impl ActionEngine {
         Ok(())
     }
 
-    pub fn action_count(&self) -> usize { self.actions.len() }
+    pub fn action_count(&self) -> usize {
+        self.actions.len()
+    }
 
-    pub fn get_action(&self, id: &str) -> Option<&Action> { self.actions.get(id) }
+    pub fn get_action(&self, id: &str) -> Option<&Action> {
+        self.actions.get(id)
+    }
 
     pub fn trigger_event(&mut self, name: String, payload: String) {
         self.events.insert(name, payload);
     }
 
-    pub fn get_event(&self, name: &str) -> Option<&String> { self.events.get(name) }
+    pub fn get_event(&self, name: &str) -> Option<&String> {
+        self.events.get(name)
+    }
 }
 
 #[cfg(test)]
@@ -77,7 +89,12 @@ mod tests {
     #[test]
     fn test_add_aaa() {
         let mut e = ActionEngine::new("My Engine");
-        let a = Action { id: "act1".into(), name: "open".into(), trigger: "hotkey".into(), handler: "open_app".into() };
+        let a = Action {
+            id: "act1".into(),
+            name: "open".into(),
+            trigger: "hotkey".into(),
+            handler: "open_app".into(),
+        };
         e.add_action(a).unwrap();
         assert_eq!(e.action_count(), 1);
     }
@@ -85,16 +102,31 @@ mod tests {
     #[test]
     fn test_empty_rejected_aaa() {
         let mut e = ActionEngine::new("My Engine");
-        let a = Action { id: "x".into(), name: "".into(), trigger: "a".into(), handler: "b".into() };
+        let a = Action {
+            id: "x".into(),
+            name: "".into(),
+            trigger: "a".into(),
+            handler: "b".into(),
+        };
         assert!(e.add_action(a).is_err());
     }
 
     #[test]
     fn test_duplicate_rejected_aaa() {
         let mut e = ActionEngine::new("My Engine");
-        let a = Action { id: "x".into(), name: "X".into(), trigger: "a".into(), handler: "b".into() };
+        let a = Action {
+            id: "x".into(),
+            name: "X".into(),
+            trigger: "a".into(),
+            handler: "b".into(),
+        };
         e.add_action(a).unwrap();
-        let a2 = Action { id: "x".into(), name: "X".into(), trigger: "a".into(), handler: "b".into() };
+        let a2 = Action {
+            id: "x".into(),
+            name: "X".into(),
+            trigger: "a".into(),
+            handler: "b".into(),
+        };
         assert!(e.add_action(a2).is_err());
     }
 }
