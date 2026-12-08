@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-actions: action model.
 //!
 //! Real implementation: triggers, events, handlers, validation.
