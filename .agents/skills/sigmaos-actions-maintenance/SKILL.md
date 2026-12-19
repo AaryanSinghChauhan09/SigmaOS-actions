@@ -1,6 +1,6 @@
 ---
 name: sigmaos-actions-maintenance
-description: Maintain SigmaOS-actions (system): Reusable GitHub Actions for SigmaOS repos
+description: "Maintain SigmaOS-actions (system): Reusable GitHub Actions for SigmaOS repos"
 ---
 
 # SigmaOS-actions Maintenance & Parity Skill
