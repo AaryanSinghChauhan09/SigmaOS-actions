@@ -4,7 +4,7 @@ Reusable GitHub Actions for SigmaOS repos
 
 ## Overview
 
-`SigmaOS-actions` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-actions` — Reusable GitHub Actions for SigmaOS repos. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
