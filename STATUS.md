@@ -62,6 +62,22 @@ Architectural and reliability patterns inspired by mature open-source components
 2. Add comprehensive CLI integration tests covering invalid flags, stdin/stdout pipes, and non-zero failure paths.
 3. Publish shell completions, manpages, and clean `wiki/` documentation.
 
+### 4.3 Debian-Track Readiness (Debian/Mint-style stability)
+
+`sigmaos-actions` provides GitHub Actions tooling used by Debian-track CI flows:
+
+- [ ] Signed `.deb` publish into `trixie-sigmaos` via `SigmaOS-pkgs-deb/scripts/publish-deb.sh` (maintainer GPG key `SIGMAOS_DEB_SIGN_KEY` from CI secrets).
+- [ ] Repo served over HTTPS at `SIGMAOS_DEB_REPO_URL`; referenced when building the Debian live image.
+- [ ] Installed-system verification on clean trixie: `apt install sigmaos-actions`; `piuparts` install/upgrade and `autopkgtest` smoke green in CI.
+- [ ] actions workflows interoperate with Debian CI tooling on trixie.
+
+### 4.4 Maintenance & R&D (Debian-like stability)
+
+- Track Debian CI/tooling stable releases and backport safe action semantics compatible with SigmaOS identity.
+- Maintain a compatibility matrix: every actions feature vs. Debian CI reference behavior, with exit-code fidelity notes.
+- Regression watch: run actions tests on every Debian point release in CI; record results in `wiki/Regression-matrix.md`.
+- Research: reproducible action-output output for deterministic CI fixtures.
+
 <!-- sigmaos-whats-next:begin -->
 
 ## What's next
