@@ -5,7 +5,7 @@ description = "Reusable GitHub Actions for SigmaOS repos"
 language = "rust"
 license = "GPL-3.0-or-later"
 contracts = ['context-actions-engine', 'nemo-actions-parser', 'action-script-sandbox']
-upstream_inspirations = ['https://github.com/linuxmint/cinnamon-spices-actions']
+upstream = ["https://github.com/linuxmint/cinnamon-spices-actions"]
 
 [contract]
 provides = []
