@@ -2,6 +2,7 @@
 name = "SigmaOS-actions"
 tier = 3
 description = "Reusable GitHub Actions for SigmaOS repos"
+language = "rust"
 license = "GPL-3.0-or-later"
 contracts = ['context-actions-engine', 'nemo-actions-parser', 'action-script-sandbox']
 upstream_inspirations = ['https://github.com/linuxmint/cinnamon-spices-actions']
@@ -12,3 +13,4 @@ depends_on = ["SigmaOS-system"]
 
 [maturity]
 status = "Implemented"
+test_evidence = "component-ci workflow runs fmt/clippy/build/test"
