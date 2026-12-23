@@ -12,7 +12,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Language:** rust · **Maturity:** implemented
 - **Tests:** `tests/` present · **CI workflows:** 1
 - **Last commit:** docs: sync component contract and agent status (2026-12-22)
-- **Working tree:** clean
+- **Working tree:** 2 uncommitted change(s)
 
 ## Connection status
 
