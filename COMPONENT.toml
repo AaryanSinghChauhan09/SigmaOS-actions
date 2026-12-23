@@ -2,6 +2,7 @@
 name = "SigmaOS-actions"
 tier = 3
 description = "Reusable GitHub Actions for SigmaOS repos"
+license = "GPL-3.0-or-later"
 contracts = ['context-actions-engine', 'nemo-actions-parser', 'action-script-sandbox']
 upstream_inspirations = ['https://github.com/linuxmint/cinnamon-spices-actions']
 
