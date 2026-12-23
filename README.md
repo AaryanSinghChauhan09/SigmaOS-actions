@@ -1,7 +1,7 @@
 # SigmaOS-actions
 
 - **Description:** Reusable GitHub Actions for SigmaOS repos
-- **Language:** Rust · **Maturity:** implemented
+- **Language:** Rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 1 source file(s), ~133 non-empty LOC
 - **Tests:** `tests/` present
 - **Depends on:** `SigmaOS-system`
